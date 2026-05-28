@@ -1,13 +1,18 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import { ThemeProvider } from './src/context/ThemeContext';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import TabsNavigator from './src/navigations/TabsNavigator';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+    <ThemeProvider>
+      <NavigationContainer>
+        <TabsNavigator />
+      </NavigationContainer>
+    </ThemeProvider>
+  )
 }
 
 const styles = StyleSheet.create({
